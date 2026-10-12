@@ -102,15 +102,26 @@ const enquiryType = document.querySelector('[data-enquiry-type]');
 const enquiryInterest = document.querySelector('[data-enquiry-interest]');
 
 if (enquiryType && enquiryInterest) {
-  enquiryInterest.addEventListener('change', () => {
-    const selected = enquiryInterest.selectedOptions[0];
-    if (selected?.dataset.enquiryOptionType) enquiryType.value = selected.dataset.enquiryOptionType;
-  });
+  const interestPlaceholder = enquiryInterest.querySelector('option[value=""]').cloneNode(true);
+  const interestGroups = Array.from(enquiryInterest.querySelectorAll('optgroup'));
 
-  enquiryType.addEventListener('change', () => {
-    const selected = enquiryInterest.selectedOptions[0];
-    if (selected?.dataset.enquiryOptionType && selected.dataset.enquiryOptionType !== enquiryType.value) {
-      enquiryInterest.value = '';
-    }
-  });
+  const filterInterests = () => {
+    const selectedValue = enquiryInterest.value;
+    const placeholder = interestPlaceholder.cloneNode(true);
+    if (!enquiryType.value) placeholder.textContent = 'Choose an enquiry type first';
+    enquiryInterest.replaceChildren(placeholder);
+
+    interestGroups.forEach((group) => {
+      if (group.querySelector('option')?.dataset.enquiryOptionType === enquiryType.value) {
+        enquiryInterest.append(group.cloneNode(true));
+      }
+    });
+
+    const hasSelection = Array.from(enquiryInterest.options).some((option) => option.value === selectedValue);
+    enquiryInterest.value = hasSelection ? selectedValue : '';
+    enquiryInterest.disabled = enquiryInterest.options.length === 1;
+  };
+
+  enquiryType.addEventListener('change', filterInterests);
+  filterInterests();
 }
