@@ -3,17 +3,15 @@
 namespace App\Mail;
 
 use App\Models\Enquiry;
-use Illuminate\Bus\Queueable;
+use App\Models\Setting;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
-use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Storage;
 
 class ContactEnquiry extends Mailable
 {
-    use Queueable, SerializesModels;
-
     public function __construct(public Enquiry $enquiry, public string $siteName) {}
 
     public function envelope(): Envelope
@@ -26,9 +24,22 @@ class ContactEnquiry extends Mailable
 
     public function content(): Content
     {
+        $settings = collect(config('site.defaults'))->merge(Setting::pluck('value', 'key'));
+        $logoPath = $settings->get('logo_path')
+            ? Storage::disk('public')->path($settings->get('logo_path'))
+            : public_path('assets/images/logo.png');
+
+        if (! is_readable($logoPath)) {
+            $logoPath = public_path('assets/images/logo.png');
+        }
+
         return new Content(
             html: 'emails.contact-enquiry-html',
             text: 'emails.contact-enquiry',
+            with: [
+                'settings' => $settings,
+                'logoPath' => is_readable($logoPath) ? $logoPath : null,
+            ],
         );
     }
 

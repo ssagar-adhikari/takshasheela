@@ -137,7 +137,9 @@ class PublicSiteController extends Controller
 
     public function submitContact(Request $request, EnquiryMailService $mailService): RedirectResponse
     {
+
         [$typeLabels, , $interestToType] = $this->contactOptions();
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255'],
@@ -165,6 +167,7 @@ class PublicSiteController extends Controller
         ]);
 
         $mailService->send($enquiry);
+        $mailService->sendAcknowledgement($enquiry);
 
         return redirect()->route('contact')->with('status', 'Thank you. Your enquiry has been received. Our team will respond shortly.');
     }

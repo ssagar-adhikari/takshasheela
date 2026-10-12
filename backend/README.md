@@ -122,7 +122,9 @@ The demo seeder never replaces a non-empty saved value. Replace its sample phone
 
 Every valid `/contact` submission is stored in the `enquiries` table before Laravel attempts email delivery. The protected **Enquiries** screen at `/admin/enquiries` supports search, status filters, full message details, workflow states, notification retries, and deletion. Opening a new enquiry marks it as read; administrators can later archive it.
 
-The admin notification includes the sender's name, email, phone, enquiry type, selected interest, message, and submission time. Its Reply-To address is the visitor's email. Notifications go to the Site Settings enquiry email, falling back to the public contact email. A mail failure is recorded on the enquiry and never discards the submitted message.
+Each new submission also sends a separate acknowledgement directly to the visitor's email address, using the configured mail sender as Reply-To. Both messages are sent synchronously without a queue. Acknowledgement failures are logged separately and do not overwrite admin notification status. The admin notification retry does not resend the customer acknowledgement.
+
+The admin notification includes the sender's name, email, phone, enquiry type, selected interest, message, and submission time. Its Reply-To address is the visitor's email. Notifications go to the Site Settings enquiry email, falling back to the public contact email. Set `ENQUIRY_COPY_EMAIL` in `.env` to send notifications to an additional mailbox. A mail failure is recorded on the enquiry and never discards the submitted message. The enquiry detail screen shows delivery errors and provides **Resend notification**. **Submitted** means the mail service accepted the notification; inbox delivery is not confirmed. Submission logs include the enquiry ID, recipient addresses, mailer, and message ID for troubleshooting, without the customer message body.
 
 Gmail SMTP is configured at `smtp.gmail.com` on port `587`. Complete these private values in `.env` and clear the configuration cache:
 

@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'enquiry_copy_email' => env('ENQUIRY_COPY_EMAIL'),
+
     'defaults' => [
         'site_name' => 'Takshasheela Ayurveda Aashram',
         'legal_name' => 'Takshasheela Ayurveda Aashram',

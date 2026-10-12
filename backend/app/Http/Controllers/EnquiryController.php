@@ -11,6 +11,7 @@ class EnquiryController extends Controller
 {
     public function index(Request $request)
     {
+        
         $status = (string) $request->query('status');
         $mail = (string) $request->query('mail');
         $search = trim((string) $request->query('search'));
@@ -72,7 +73,7 @@ class EnquiryController extends Controller
             return back()->withErrors(['mail' => 'The email could not be sent. The enquiry remains saved; check the Gmail SMTP settings and try again.']);
         }
 
-        return back()->with('status', 'Enquiry notification sent to the admin email.');
+        return back()->with('status', 'Enquiry notification submitted to the mail service. Inbox delivery is not confirmed.');
     }
 
     public function destroy(Enquiry $enquiry)
