@@ -164,13 +164,14 @@ class WellnessTest extends TestCase
         $this->post('/admin/wellness-subcategories', $this->subcategoryPayload($category->id))->assertSessionHasNoErrors();
         $subcategory = WellnessSubcategory::where('wellness_category_id', $category->id)->where('slug', 'restorative-group-experiences')->firstOrFail();
 
-        $this->get('/admin/wellness-offerings/create?subcategory='.$subcategory->id)->assertOk()->assertDontSee('name="slug"', false);
-        $this->post('/admin/wellness-offerings', $this->offeringPayload($subcategory->id) + [
+        $this->get('/admin/wellness-offerings/create?subcategory='.$subcategory->id)->assertOk()->assertDontSee('name="slug"', false)->assertSee('name="youtube_url"', false);
+        $this->post('/admin/wellness-offerings', $this->offeringPayload($subcategory->id, ['youtube_url' => 'https://youtu.be/abcdefghijk']) + [
             'image' => UploadedFile::fake()->image('reflection.jpg', 1200, 800),
         ])->assertSessionHasNoErrors();
 
         $offering = WellnessOffering::where('wellness_category_id', $category->id)->where('slug', 'restorative-reflection-circle')->firstOrFail();
         $this->assertCount(2, $offering->itinerary);
+        $this->assertSame('https://youtu.be/abcdefghijk', $offering->youtube_url);
         Storage::disk('public')->assertExists($offering->image_path);
 
         $this->get('/')->assertOk()->assertSee('Healing Circles')->assertSee('Restorative Reflection Circle');
@@ -182,7 +183,51 @@ class WellnessTest extends TestCase
                 'Restorative Reflection Circle',
                 'This facilitated circle combines grounding practices, guided reflection, and spacious conversation.',
             ])
-            ->assertSee('How the circle works');
+            ->assertSee('How the circle works')
+            ->assertSee('https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0', false);
+    }
+
+    public function test_administrator_can_edit_and_remove_an_offering_video(): void
+    {
+        $offering = WellnessOffering::where('slug', 'panchakarma-rejuvenation')->firstOrFail();
+        $this->actingAs($this->administrator());
+        $url = 'https://www.youtube.com/watch?v=abcdefghijk';
+
+        $this->put('/admin/wellness-offerings/'.$offering->id, $this->offeringPayload(
+            $offering->wellness_subcategory_id,
+            ['youtube_url' => $url]
+        ))->assertSessionHasNoErrors();
+
+        $this->assertSame($url, $offering->fresh()->youtube_url);
+        $this->get('/admin/wellness-offerings/'.$offering->id.'/edit')
+            ->assertOk()->assertSee('name="youtube_url"', false)->assertSee($url);
+        $this->get($offering->publicUrl())->assertOk()
+            ->assertSee('https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0', false);
+
+        $this->put('/admin/wellness-offerings/'.$offering->id, $this->offeringPayload(
+            $offering->wellness_subcategory_id,
+            ['youtube_url' => '']
+        ))->assertSessionHasNoErrors();
+
+        $this->assertNull($offering->fresh()->youtube_url);
+        $this->get($offering->publicUrl())->assertOk()->assertDontSee('youtube-nocookie.com/embed', false);
+    }
+
+    public function test_invalid_video_links_are_rejected_without_replacing_the_saved_video(): void
+    {
+        $offering = WellnessOffering::where('slug', 'panchakarma-rejuvenation')->firstOrFail();
+        $url = 'https://youtu.be/abcdefghijk';
+        $offering->update(['youtube_url' => $url]);
+        $this->actingAs($this->administrator());
+
+        foreach (['https://example.com/watch?v=abcdefghijk', 'https://www.youtube.com/@channel', 'https://www.youtube.com/watch?v[]=abcdefghijk', '<iframe src="https://youtu.be/abcdefghijk"></iframe>'] as $invalid) {
+            $this->from('/admin/wellness-offerings/'.$offering->id.'/edit')
+                ->put('/admin/wellness-offerings/'.$offering->id, $this->offeringPayload(
+                    $offering->wellness_subcategory_id,
+                    ['youtube_url' => $invalid]
+                ))->assertSessionHasErrors('youtube_url')->assertSessionHasInput('youtube_url', $invalid);
+            $this->assertSame($url, $offering->fresh()->youtube_url);
+        }
     }
 
     public function test_updates_keep_urls_stable_and_drafts_are_hidden(): void

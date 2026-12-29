@@ -2,13 +2,15 @@
   --ink: #173f36;
   --ink-deep: #0d2c26;
   --leaf: #78a92d;
-  --leaf-dark: #557f19;
-  --cream: #f6f1e7;
-  --sand: #e9dfcd;
-  --paper: #fffdf8;
+  --leaf-dark: #416515;
+  /* Neutral surfaces for the existing section and card variants. */
+  --cream: #f3f4f6;
+  --sand: #e5e7eb;
+  --paper: #ffffff;
   --white: #fff;
-  --text: #314640;
-  --muted: #687871;
+  --text-on-dark: #f4f7f2;
+  --text: #233b32;
+  --muted: #4b5c53;
   --line: rgba(23, 63, 54, 0.14);
   --serif: "Newsreader", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
@@ -39,7 +41,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 h1, h2, h3, h4 {
   color: var(--ink);
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.06;
   text-wrap: balance;
 }
@@ -71,7 +73,7 @@ p { text-wrap: pretty; }
 .lede { max-width: 46rem; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
 .section { padding-block: var(--section); }
 .section--cream { background: var(--cream); }
-.section--ink { background: var(--ink); color: rgba(255,255,255,.78); }
+.section--ink { background: var(--ink); color: var(--text-on-dark); }
 .section--ink :is(h2,h3) { color: var(--white); }
 .section-heading { max-width: 48rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .section-heading--center { margin-inline: auto; text-align: center; }
@@ -108,17 +110,18 @@ p { text-wrap: pretty; }
   left: 0;
   width: 100%;
   border-bottom: 1px solid rgba(255,255,255,.12);
+  background: rgba(8,32,27,.58);
   color: var(--white);
   transition: background .25s ease, box-shadow .25s ease, color .25s ease;
 }
-.site-header.is-scrolled { position: fixed; background: rgba(255,253,248,.96); box-shadow: 0 10px 30px rgba(13,44,38,.08); color: var(--ink); backdrop-filter: blur(12px); }
-.site-theme-detail .site-header:not(.is-scrolled) { border-bottom-color: var(--line); color: var(--ink); }
+.site-header.is-scrolled { position: fixed; background: rgba(255,255,255,.96); box-shadow: 0 10px 30px rgba(13,44,38,.08); color: var(--ink); backdrop-filter: blur(12px); }
+.site-theme-detail .site-header:not(.is-scrolled) { border-bottom-color: var(--line); background: var(--paper); color: var(--ink); }
 .site-header__inner { display: flex; min-height: 6.2rem; align-items: center; justify-content: space-between; gap: 2rem; }
 .brand img { width: clamp(12rem, 20vw, 17rem); height: auto; }
 .site-nav { display: flex; align-items: center; gap: 2rem; }
 .site-nav ul { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.7rem); margin: 0; padding: 0; list-style: none; }
 .site-nav > ul > li > a,
-.site-nav summary { position: relative; color: inherit; font-size: .85rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; list-style: none; }
+.site-nav summary { position: relative; color: inherit; font-size: .85rem; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; list-style: none; }
 .site-nav summary::-webkit-details-marker { display: none; }
 .site-nav summary::after { display: inline-block; width: .42rem; height: .42rem; margin: 0 0 .2rem .5rem; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; content: ""; transform: rotate(45deg); transition: transform .2s ease; }
 .site-nav details[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
@@ -223,8 +226,9 @@ p { text-wrap: pretty; }
 .home-hero__video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .home-hero__content { padding-block: 12rem clamp(5rem, 10vw, 8rem); }
 .home-hero h1 { max-width: 65rem; margin-bottom: 1.5rem; color: var(--white); }
+.home-hero__content, .page-hero__content { text-shadow: 0 2px 8px rgba(8,32,27,.35); }
 .home-hero__bottom { display: flex; max-width: 45rem; align-items: flex-end; justify-content: space-between; gap: 2rem; }
-.home-hero__bottom p { margin: 0; color: rgba(255,255,255,.78); font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+.home-hero__bottom p { margin: 0; color: var(--text-on-dark); font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
 .scroll-note { white-space: nowrap; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
 
 .page-hero {
@@ -248,7 +252,7 @@ p { text-wrap: pretty; }
 .hero--products { --hero-image: url('../images/product-abhyanga-oil.png'); background-position: center 44%; }
 .page-hero__content { padding-block: 12rem clamp(4.5rem, 9vw, 7rem); }
 .page-hero h1 { max-width: 63rem; margin-bottom: 1.5rem; color: var(--white); }
-.page-hero__content > p:last-child { max-width: 44rem; margin: 0; color: rgba(255,255,255,.8); font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.page-hero__content > p:last-child { max-width: 44rem; margin: 0; color: var(--text-on-dark); font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
 
 .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 8vw, 8rem); align-items: start; }
 .intro-grid h2 { margin-bottom: 0; }
@@ -398,12 +402,12 @@ p { text-wrap: pretty; }
 .journal-feature__copy { display: flex; flex-direction: column; justify-content: center; border-radius: var(--radius); padding: clamp(2rem, 5vw, 4rem); background: var(--cream); }
 .journal-feature__copy p { color: var(--muted); }
 
-.cta-band { padding-block: clamp(4rem, 8vw, 7rem); background: var(--ink); color: rgba(255,255,255,.75); }
+.cta-band { padding-block: clamp(4rem, 8vw, 7rem); background: var(--ink); color: var(--text-on-dark); }
 .cta-band__inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
 .cta-band h2 { max-width: 47rem; margin-bottom: 1rem; color: var(--white); }
 .cta-band p:last-child { max-width: 38rem; margin-bottom: 0; }
 
-.site-footer { padding-top: clamp(4rem, 8vw, 7rem); background: var(--ink-deep); color: rgba(255,255,255,.7); }
+.site-footer { padding-top: clamp(4rem, 8vw, 7rem); background: var(--ink-deep); color: var(--text-on-dark); }
 .footer-grid { display: grid; grid-template-columns: 1.8fr repeat(3, 1fr); gap: 3rem; padding-bottom: 4rem; }
 .footer-intro img { width: 15rem; height: auto; margin-bottom: 1.5rem; }
 .footer-intro p { max-width: 24rem; }

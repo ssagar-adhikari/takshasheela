@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\YouTube;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +13,7 @@ class WellnessOffering extends Model
         'wellness_category_id', 'wellness_subcategory_id', 'name', 'slug', 'eyebrow', 'duration', 'image_path',
         'image_alt', 'short_description', 'description', 'highlights', 'includes', 'itinerary',
         'ideal_for', 'secondary_title', 'secondary_content', 'notice', 'is_published',
-        'sort_order', 'updated_by',
+        'sort_order', 'updated_by', 'youtube_url',
     ];
 
     protected function casts(): array
@@ -45,6 +46,11 @@ class WellnessOffering extends Model
     public function imageUrl(): ?string
     {
         return $this->image_path ? asset('storage/'.$this->image_path) : null;
+    }
+
+    public function youtubeEmbedUrl(): ?string
+    {
+        return YouTube::embedUrl($this->youtube_url);
     }
 
     public function publicUrl(): string

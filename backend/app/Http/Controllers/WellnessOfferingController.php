@@ -6,6 +6,8 @@ use App\Models\WellnessCategory;
 use App\Models\WellnessOffering;
 use App\Models\WellnessSubcategory;
 use App\Support\RichText;
+use App\Support\YouTube;
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -139,6 +141,14 @@ class WellnessOfferingController extends Controller
             'name' => ['required', 'string', 'max:180'],
             'eyebrow' => ['required', 'string', 'max:150'],
             'duration' => ['nullable', 'string', 'max:100'],
+            'youtube_url' => [
+                'bail', 'nullable', 'string', 'url:http,https', 'max:2000',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (YouTube::embedUrl($value) === null) {
+                        $fail('Enter a valid YouTube video URL (watch, share, Shorts, live, or embed link).');
+                    }
+                },
+            ],
             'image_alt' => ['required', 'string', 'max:255'],
             'short_description' => ['required', 'string', 'max:1500'],
             'description' => ['required', 'string', 'max:8000'],

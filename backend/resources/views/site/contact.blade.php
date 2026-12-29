@@ -21,5 +21,5 @@
 </ul>
 @include('site.partials.social-links', ['class' => 'contact-socials'])
 </aside></div></section>
-@if($siteSettings['map_embed_url'])<section class="section section--cream location-section"><div class="shell"><div class="location-map" data-reveal><iframe title="Map showing {{ $siteSettings['site_name'] }} location" src="{{ $siteSettings['map_embed_url'] }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>@endif
+@if($siteSettings['map_embed_url'])<section class="section section--cream location-section"><div class="shell"><div class="location-map" data-reveal><iframe title="Google Maps location" src="{{ $siteSettings['map_embed_url'] }}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></section>@endif
 @endsection
