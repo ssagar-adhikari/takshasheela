@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=26">
-    <script src="{{ asset('assets/js/site.js') }}?v=4" defer></script>
+    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=29">
+    <script src="{{ asset('assets/js/site.js') }}?v=5" defer></script>
 </head>
 <body class="site-theme-@yield('theme', 'light')">
 <a class="skip-link" href="#main-content">Skip to content</a>

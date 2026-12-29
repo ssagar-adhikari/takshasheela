@@ -82,21 +82,82 @@ if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) 
   heroVideo.removeAttribute('autoplay');
 }
 
-document.querySelectorAll('[data-lightbox]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const dialog = document.querySelector('#gallery-dialog');
-    const image = dialog?.querySelector('img');
-    if (dialog && image) {
-      image.src = button.dataset.lightbox;
-      image.alt = button.querySelector('img')?.alt || '';
-      dialog.showModal();
+const galleryDialog = document.querySelector('#gallery-dialog');
+const galleryItems = Array.from(document.querySelectorAll('[data-lightbox]'));
+
+if (galleryDialog && galleryItems.length) {
+  const image = galleryDialog.querySelector('[data-gallery-image]');
+  const counter = galleryDialog.querySelector('[data-gallery-counter]');
+  const caption = galleryDialog.querySelector('[data-gallery-caption]');
+  const status = galleryDialog.querySelector('[data-gallery-status]');
+  const previous = galleryDialog.querySelector('[data-gallery-previous]');
+  const next = galleryDialog.querySelector('[data-gallery-next]');
+  let currentIndex = 0;
+  let opener = null;
+
+  previous.hidden = next.hidden = galleryItems.length < 2;
+  galleryDialog.querySelector('.gallery-dialog__hint').hidden = galleryItems.length < 2;
+
+  const showImage = (index) => {
+    currentIndex = (index + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[currentIndex];
+    const description = item.dataset.lightboxAlt || item.querySelector('img')?.alt || 'Gallery image';
+    image.classList.remove('is-loaded');
+    status.hidden = false;
+    status.textContent = 'Loading image…';
+    counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+    caption.textContent = description;
+    image.alt = description;
+    image.src = item.dataset.lightbox;
+  };
+
+  image.addEventListener('load', () => {
+    image.classList.add('is-loaded');
+    status.hidden = true;
+  });
+  image.addEventListener('error', () => {
+    image.classList.remove('is-loaded');
+    status.hidden = false;
+    status.textContent = 'This image could not be loaded. Please try another image.';
+  });
+
+  galleryItems.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      opener = button;
+      showImage(index);
+      galleryDialog.showModal();
+      document.body.classList.add('gallery-open');
+    });
+  });
+  previous.addEventListener('click', () => showImage(currentIndex - 1));
+  next.addEventListener('click', () => showImage(currentIndex + 1));
+  galleryDialog.querySelector('[data-dialog-close]').addEventListener('click', () => galleryDialog.close());
+  galleryDialog.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || galleryItems.length < 2) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showImage(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
-});
+  galleryDialog.addEventListener('close', () => {
+    document.body.classList.remove('gallery-open');
+    opener?.focus({ preventScroll: true });
+  });
 
-document.querySelector('[data-dialog-close]')?.addEventListener('click', () => {
-  document.querySelector('#gallery-dialog')?.close();
-});
+  const outsideDialog = (event) => {
+    const bounds = galleryDialog.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom;
+  };
+  let backdropPressed = false;
+  galleryDialog.addEventListener('pointerdown', (event) => {
+    backdropPressed = event.target === galleryDialog && outsideDialog(event);
+  });
+  galleryDialog.addEventListener('click', (event) => {
+    if (backdropPressed && event.target === galleryDialog && outsideDialog(event)) galleryDialog.close();
+    backdropPressed = false;
+  });
+}
 
 const enquiryType = document.querySelector('[data-enquiry-type]');
 const enquiryInterest = document.querySelector('[data-enquiry-interest]');
