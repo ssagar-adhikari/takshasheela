@@ -10,7 +10,7 @@
   --white: #fff;
   --text-on-dark: #f4f7f2;
   --text: #233b32;
-  --muted: #000000;
+  --muted: #444444;
   --line: rgba(23, 63, 54, 0.14);
   --serif: "Newsreader", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
@@ -265,6 +265,7 @@ p { text-wrap: pretty; }
 .split__media--landscape img { aspect-ratio: 4/3; }
 .split__content { max-width: 35rem; }
 .split__content h2 { margin-bottom: 1.5rem; }
+.accommodation-heading { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.12; }
 .split__content p { color: var(--muted); }
 .split__content .button { margin-top: 1rem; }
 .home-about { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
@@ -290,6 +291,7 @@ p { text-wrap: pretty; }
 .dosha-card .feature-card__body { align-items: center; }
 .catalogue-intro, .home-products__heading { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 7vw, 7rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .catalogue-intro h2, .home-products__heading h2 { margin-bottom: 0; }
+.home-products__heading h2 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.12; }
 .catalogue-intro > p, .home-products__heading > div:last-child > p { max-width: 35rem; margin-bottom: 1.2rem; color: var(--muted); }
 .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .product-grid--home, .product-grid--related { grid-template-columns: repeat(3, 1fr); }
@@ -310,7 +312,7 @@ p { text-wrap: pretty; }
 .product-detail__media img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 3rem; color: var(--muted); font-size: .72rem; }
 .breadcrumb a { text-decoration: none; }
-.product-detail h1 { margin-bottom: 1rem; font-size: clamp(3.1rem, 6vw, 5.7rem); }
+.product-detail h1 { margin-bottom: 1rem; font-size: clamp(2.125rem, 3.6vw, 3.25rem); line-height: 1.12; }
 .product-detail__price { color: var(--ink); font-weight: 600; }
 .product-detail__price span { margin-left: .6rem; color: var(--muted); font-size: .8rem; font-weight: 400; }
 .product-detail__lead { margin: 1.5rem 0 2rem; color: var(--muted); font-size: 1.08rem; }
@@ -325,7 +327,7 @@ p { text-wrap: pretty; }
 .offering-detail__grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
 .offering-detail__media { position: sticky; top: 8rem; overflow: hidden; border-radius: var(--radius-lg); background: var(--cream); }
 .offering-detail__media img { width: 100%; min-height: 36rem; aspect-ratio: 4/5; object-fit: cover; }
-.offering-detail h1 { margin-bottom: 1rem; font-size: clamp(3.1rem, 6vw, 5.7rem); }
+.offering-detail h1 { margin-bottom: 1rem; font-size: clamp(2.125rem, 3.6vw, 3.25rem); line-height: 1.12; }
 .offering-detail__meta { margin-bottom: 0; color: var(--muted); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
 .offering-detail__meta strong { margin-left: .5rem; color: var(--ink); }
 .offering-detail__lead { margin: 1.5rem 0 2rem; color: var(--muted); font-size: 1.08rem; }
@@ -531,3 +533,40 @@ p { text-wrap: pretty; }
 .offering-detail__descriptions{margin:1.5rem 0 2rem}.offering-detail__description{padding-block:1.25rem}.offering-detail__description:first-child{padding-top:0}.offering-detail__description+.offering-detail__description{border-top:1px solid var(--line)}.offering-detail__description .eyebrow{margin-bottom:.65rem}.offering-detail__description p:not(.eyebrow){margin:.65rem 0 0;color:var(--muted);font-size:1.08rem;line-height:1.75}
 
 .rich-text>:first-child{margin-top:0}.rich-text>:last-child{margin-bottom:0}.rich-text p,.rich-text ul,.rich-text ol,.rich-text blockquote{margin:0 0 1rem}.rich-text ul,.rich-text ol{padding-left:1.4rem}.rich-text li+li{margin-top:.35rem}.rich-text blockquote{padding-left:1.1rem;border-left:3px solid var(--leaf);font-family:var(--serif);font-size:1.15em}.rich-text h2,.rich-text h3,.rich-text h4{margin:1.4rem 0 .7rem}.home-hero__description{max-width:34rem}.home-hero__description p{color:var(--text-on-dark);font-size:clamp(1.05rem,1.5vw,1.25rem)}.offering-detail__lead.rich-text,.product-detail__lead.rich-text{margin:1.5rem 0 2rem}.offering-detail__description>.rich-text p{margin:.65rem 0 0;color:var(--muted);font-size:1.08rem;line-height:1.75}.offering-facts .rich-text,.product-facts .rich-text{color:var(--muted)}.cta-band__copy p{color:inherit}
+
+/* Align descriptive paragraphs while keeping their final line natural. */
+:is(
+  .rich-text p,
+  .intro-copy p,
+  .split__content > p,
+  .feature-card__body > p,
+  .product-card__body > p,
+  .section-heading > p,
+  .wellness-subcategory__heading > p,
+  .catalogue-intro > p,
+  .home-products__heading > div > p,
+  .journal-feature__copy > p,
+  .contact-aside > p,
+  .page-hero__content > p,
+  .home-hero__bottom > p,
+  .cta-band__inner > div > p,
+  .offering-detail__description > p,
+  .offering-facts p,
+  .product-facts p,
+  .chronicle-article-body p,
+  .number-card > p,
+  .value > p,
+  .person > p,
+  p.lede,
+  p.offering-detail__lead,
+  p.product-detail__lead,
+  p.offering-note,
+  p.product-note
+):not(.eyebrow, .product-card__meta) {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-word;
+  text-wrap: wrap;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
